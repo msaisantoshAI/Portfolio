@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Fraunces, Outfit, Plus_Jakarta_Sans } from 'next/font/google';
+import localFont from 'next/font/local';
 import './globals.css';
 import { Providers } from './providers';
 import SkyEnvironment from '@/components/SkyEnvironment';
@@ -11,23 +11,23 @@ import Preloader from '@/components/Preloader';
 import WeatherFeatureGuideModal from '@/components/WeatherFeatureGuideModal';
 import WeatherHUD from '@/components/WeatherHUD';
 
-const acorn = Fraunces({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800', '900'],
+const acorn = localFont({
+  src: './fonts/Fraunces-Variable.woff2',
+  weight: '400 900',
   variable: '--font-acorn',
   display: 'swap',
 });
 
-const outfit = Outfit({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
+const outfit = localFont({
+  src: './fonts/Outfit-Variable.woff2',
+  weight: '400 800',
   variable: '--font-outfit',
   display: 'swap',
 });
 
-const plusJakarta = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700', '800'],
+const plusJakarta = localFont({
+  src: './fonts/PlusJakartaSans-Variable.woff2',
+  weight: '300 800',
   variable: '--font-plus',
   display: 'swap',
 });
