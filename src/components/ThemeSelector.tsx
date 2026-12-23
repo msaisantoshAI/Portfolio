@@ -48,7 +48,7 @@ export default function ThemeSelector() {
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="touch-target inline-flex items-center gap-2 px-3.5 py-1.5 sm:py-2 rounded-full bg-white/90 dark:bg-[#28282B]/90 hover:bg-white dark:hover:bg-[#333338] text-zinc-950 dark:text-white font-sans text-xs sm:text-sm font-semibold border border-black/10 dark:border-white/15 shadow-xs backdrop-blur-2xl transition-all duration-200 cursor-pointer"
+        className="touch-target inline-flex items-center gap-2 px-3.5 py-1.5 sm:py-2 rounded-full bg-white dark:bg-[#28282B] hover:bg-zinc-50 dark:hover:bg-[#333338] text-zinc-950 dark:text-white font-sans text-xs sm:text-sm font-semibold border border-black/10 dark:border-white/15 shadow-sm transition-all duration-200 cursor-pointer"
         aria-haspopup="listbox"
         aria-expanded={isOpen}
         aria-label="Toggle visual theme mode"
@@ -72,7 +72,7 @@ export default function ThemeSelector() {
             animate={{ opacity: 1, scale: 1, y: 4 }}
             exit={{ opacity: 0, scale: 0.95, y: -4 }}
             transition={{ duration: 0.15, ease: 'easeOut' }}
-            className="absolute right-0 top-full mt-1.5 w-36 rounded-2xl bg-white/95 dark:bg-[#28282B]/98 backdrop-blur-3xl border border-black/10 dark:border-white/15 p-1.5 shadow-md z-50 overflow-hidden font-sans"
+            className="absolute right-0 top-full mt-1.5 w-36 rounded-2xl bg-white dark:bg-[#28282B] border border-black/10 dark:border-white/15 p-1.5 shadow-lg z-50 overflow-hidden font-sans"
             role="listbox"
           >
             <div className="space-y-1">

@@ -1,7 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
 import BenAboutSection from '@/components/BenAboutSection';
-import SanjayExperience from '@/components/SanjayExperience';
 import BenWritings from '@/components/BenWritings';
 import BenTalks from '@/components/BenTalks';
 import BenTestimonials from '@/components/BenTestimonials';
@@ -9,10 +8,10 @@ import BenContactLetter from '@/components/BenContactLetter';
 
 export default function AboutPage() {
   return (
-    <main className="min-h-screen bg-transparent transition-colors duration-300 relative overflow-x-clip space-y-6 sm:space-y-8 md:space-y-12 pt-20 pb-20 font-sans">
+    <main className="min-h-screen bg-transparent transition-colors duration-300 relative overflow-x-clip space-y-2 sm:space-y-4 pt-20 pb-12 font-sans">
       
       {/* Top Header / Breadcrumb */}
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-10 lg:px-12 pt-4">
+      <div className="max-w-[1160px] mx-auto px-4 sm:px-6 md:px-8 pt-2">
         <div className="flex items-center justify-between">
           <Link
             href="/"
@@ -30,19 +29,16 @@ export default function AboutPage() {
       {/* 1. ABOUT ME CORE STORY & STUDIO PORTRAIT */}
       <BenAboutSection />
 
-      {/* 2. WORK HISTORY & PROFESSIONAL EXPERIENCE (TCS) */}
-      <SanjayExperience />
-
-      {/* 3. ARTWORKS & SKETCHES ("I draw. Quite a lot.") */}
+      {/* 2. ARTWORKS & SKETCHES ("I draw. Quite a lot.") */}
       <BenWritings />
 
-      {/* 4. PUBLIC TALKS & WORKSHOPS */}
+      {/* 3. PUBLIC TALKS & WORKSHOPS */}
       <BenTalks />
 
-      {/* 5. PEER FEEDBACK & COLLABORATION (TESTIMONIALS) */}
+      {/* 4. PEER FEEDBACK & COLLABORATION (TESTIMONIALS) */}
       <BenTestimonials />
 
-      {/* 6. GET IN TOUCH / CONTACT LETTER */}
+      {/* 5. GET IN TOUCH / CONTACT LETTER */}
       <BenContactLetter />
     </main>
   );

@@ -25,11 +25,11 @@ export default function MouseGlow() {
   }, []);
 
   return (
-    <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden mix-blend-screen transition-opacity duration-1000">
+    <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden hidden dark:block transition-opacity duration-1000">
       <motion.div
-         className="absolute inset-0 z-0 opacity-40 dark:opacity-60"
+         className="absolute inset-0 z-0 opacity-30"
          animate={{
-            background: `radial-gradient(800px circle at ${position.x}px ${position.y}px, rgba(255, 255, 255, 0.2), transparent 60%)`,
+            background: `radial-gradient(600px circle at ${position.x}px ${position.y}px, rgba(255, 255, 255, 0.08), transparent 60%)`,
          }}
          transition={{ type: 'tween', ease: 'backOut', duration: 0.15 }}
       />

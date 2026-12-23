@@ -16,8 +16,8 @@ export default function BenContactLetter() {
   };
 
   return (
-    <section id="contact" className="px-4 py-10 sm:py-14 sm:px-8 md:px-12 max-w-[1440px] mx-auto w-full font-sans">
-      <div className="rounded-[32px] bg-white dark:bg-[#28282B] border border-black/10 dark:border-white/12 p-6 sm:p-10 md:p-14 shadow-sm dark:shadow-md backdrop-blur-2xl space-y-8 transition-colors duration-300">
+    <section id="contact" className="px-4 sm:px-6 md:px-8 py-4 sm:py-6 max-w-[1160px] mx-auto w-full font-sans">
+      <div className="section-surface-shadow rounded-[24px] bg-white/95 dark:bg-[#28282B]/95 border border-black/10 dark:border-white/15 p-5 sm:p-7 md:p-8 backdrop-blur-xl space-y-6 transition-colors duration-300">
         
         {/* Section Header */}
         <div className="space-y-2 border-b border-black/5 dark:border-white/10 pb-5">

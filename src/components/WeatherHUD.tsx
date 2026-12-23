@@ -98,7 +98,7 @@ export default function WeatherHUD() {
         initial={{ opacity: 0, scale: 0.8 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.3 }}
-        className="touch-target relative flex items-center justify-center gap-1.5 px-3 py-2 sm:px-3.5 sm:py-2 rounded-full bg-white/90 dark:bg-[#28282B]/95 hover:bg-white dark:hover:bg-[#333338] text-zinc-900 dark:text-white font-sans text-xs font-semibold border border-black/10 dark:border-white/15 shadow-sm backdrop-blur-2xl transition-all group focus-visible:ring-2 focus-visible:ring-zinc-900 dark:focus-visible:ring-white cursor-pointer"
+        className="touch-target relative flex items-center justify-center gap-1.5 px-3 py-2 rounded-full bg-white/95 dark:bg-[#28282B]/95 hover:bg-white dark:hover:bg-[#333338] text-zinc-900 dark:text-white font-sans text-xs font-semibold border border-black/10 dark:border-white/15 shadow-sm backdrop-blur-2xl transition-all group focus-visible:ring-2 focus-visible:ring-zinc-900 dark:focus-visible:ring-white cursor-pointer"
         aria-label="Open Worldwide Location & Weather Switcher"
         title={`Live Location: ${displayLocation} • Click to change cities & sky!`}
       >
@@ -135,7 +135,7 @@ export default function WeatherHUD() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.95 }}
             transition={{ duration: 0.18, ease: 'easeOut' }}
-            className="absolute bottom-14 right-0 w-[280px] sm:w-[320px] max-h-[75vh] overflow-y-auto rounded-3xl bg-white/95 dark:bg-[#28282B]/98 border border-black/10 dark:border-white/15 p-4 shadow-lg backdrop-blur-3xl text-zinc-900 dark:text-white space-y-3.5"
+            className="absolute bottom-14 right-0 w-[280px] sm:w-[320px] max-h-[75vh] overflow-y-auto rounded-3xl bg-white dark:bg-[#28282B] border border-black/10 dark:border-white/15 p-4 shadow-lg text-zinc-900 dark:text-white space-y-3.5"
           >
             {/* Header */}
             <div className="flex items-center justify-between border-b border-black/5 dark:border-white/10 pb-2.5">
@@ -180,7 +180,7 @@ export default function WeatherHUD() {
                   placeholder="e.g. Tokyo, London, Paris..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="flex-1 px-3 py-1.5 rounded-xl bg-black/5 dark:bg-white/10 border border-black/10 dark:border-white/15 text-xs text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:border-zinc-950 dark:border-white font-sans"
+                  className="flex-1 px-3 py-1.5 rounded-xl bg-black/5 dark:bg-white/10 border border-black/10 dark:border-white/15 text-xs text-zinc-900 dark:text-white placeholder-zinc-500 dark:placeholder-zinc-400 focus:outline-none focus:border-zinc-950 dark:focus:border-white font-sans"
                 />
                 <button
                   type="submit"

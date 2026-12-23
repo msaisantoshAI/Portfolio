@@ -89,6 +89,49 @@ function mapWmoCode(code: number): { state: WeatherState; description: string; d
   return { state: 'clear', description: 'Clear', defaultCloud: 15 };
 }
 
+// Helper: parse "YYYY-MM-DDTHH:MM" into minutes from midnight without timezone shift
+function parseLocalIsoMinutes(isoStr: string | undefined): number | null {
+  if (!isoStr || typeof isoStr !== 'string') return null;
+  const match = isoStr.match(/T(\d{1,2}):(\d{2})/);
+  if (!match) return null;
+  return parseInt(match[1], 10) * 60 + parseInt(match[2], 10);
+}
+
+// Helper: compute solar phase & isDay from current total minutes and sunrise/sunset
+function computeSolarPhase(
+  currentTotalMinutes: number,
+  srMinutes: number,
+  ssMinutes: number
+): { phase: TimePhase; isDay: boolean } {
+  const dawnStart = srMinutes - 50;
+  const morningStart = srMinutes + 25;
+  const afternoonStart = 11 * 60 + 30;
+  const goldenHourStart = ssMinutes - 60;
+  const sunsetStart = ssMinutes;
+  const twilightStart = ssMinutes + 35;
+  const nightStart = ssMinutes + 75;
+
+  if (currentTotalMinutes >= dawnStart && currentTotalMinutes < morningStart) {
+    return { phase: 'dawn', isDay: true };
+  }
+  if (currentTotalMinutes >= morningStart && currentTotalMinutes < afternoonStart) {
+    return { phase: 'morning', isDay: true };
+  }
+  if (currentTotalMinutes >= afternoonStart && currentTotalMinutes < goldenHourStart) {
+    return { phase: 'afternoon', isDay: true };
+  }
+  if (currentTotalMinutes >= goldenHourStart && currentTotalMinutes < sunsetStart) {
+    return { phase: 'goldenHour', isDay: true };
+  }
+  if (currentTotalMinutes >= sunsetStart && currentTotalMinutes < twilightStart) {
+    return { phase: 'sunset', isDay: false };
+  }
+  if (currentTotalMinutes >= twilightStart && currentTotalMinutes < nightStart) {
+    return { phase: 'twilight', isDay: false };
+  }
+  return { phase: 'night', isDay: false };
+}
+
 export function EnvironmentProvider({ children }: { children: React.ReactNode }) {
   const { setTheme } = useTheme();
   const [themeMode, setThemeModeState] = useState<ThemeMode>('system');
@@ -108,8 +151,8 @@ export function EnvironmentProvider({ children }: { children: React.ReactNode })
   const [localTime, setLocalTime] = useState<string>('');
   const [isDay, setIsDay] = useState<boolean>(true);
   const [weatherDescription, setWeatherDescription] = useState<string>('Clear');
-  const [sunriseTime, setSunriseTime] = useState<Date | null>(null);
-  const [sunsetTime, setSunsetTime] = useState<Date | null>(null);
+  const [sunriseMinutes, setSunriseMinutes] = useState<number>(6 * 60);
+  const [sunsetMinutes, setSunsetMinutes] = useState<number>(18 * 60 + 30);
   const [sunPosition, setSunPosition] = useState<{ x: number; y: number }>({ x: 50, y: 18 });
   const [moonPosition, setMoonPosition] = useState<{ x: number; y: number }>({ x: 82, y: 22 });
 
@@ -130,8 +173,25 @@ export function EnvironmentProvider({ children }: { children: React.ReactNode })
     }
   }, []);
 
+  const applyDomTheme = useCallback((resolved: 'light' | 'dark') => {
+    setTheme(resolved);
+    if (typeof document !== 'undefined') {
+      const root = document.documentElement;
+      root.classList.remove('light', 'dark');
+      root.classList.add(resolved);
+      root.dataset.theme = resolved;
+      root.style.colorScheme = resolved;
+    }
+  }, [setTheme]);
+
   const setThemeMode = (mode: ThemeMode) => {
     setThemeModeState(mode);
+    const nextResolved: 'light' | 'dark' =
+      mode === 'dark' ||
+      (mode === 'system' && (!isDay || timePhase === 'night' || timePhase === 'sunset' || timePhase === 'twilight'))
+        ? 'dark'
+        : 'light';
+    applyDomTheme(nextResolved);
     try {
       localStorage.setItem('sai_portfolio_theme_mode', mode);
     } catch {
@@ -176,14 +236,8 @@ export function EnvironmentProvider({ children }: { children: React.ReactNode })
 
     const currentTotalMinutes = targetHours * 60 + targetMinutes;
 
-    // Default Sunrise (6:00 AM) & Sunset (6:30 PM) if API values unavailable
-    let srMinutes = 6 * 60; // 360
-    let ssMinutes = 18 * 60 + 30; // 1110
-
-    if (sunriseTime && sunsetTime) {
-      srMinutes = sunriseTime.getHours() * 60 + sunriseTime.getMinutes();
-      ssMinutes = sunsetTime.getHours() * 60 + sunsetTime.getMinutes();
-    }
+    const srMinutes = sunriseMinutes;
+    const ssMinutes = sunsetMinutes;
 
     // ASTRONOMICAL CELESTIAL POSITION TRACKING
     // 1. Sun Trajectory Arc (Rises in East at 12%, peaks at Solar Noon at 50%, sets in West at 88%)
@@ -216,49 +270,16 @@ export function EnvironmentProvider({ children }: { children: React.ReactNode })
     const calcMoonY = Math.round(74 - Math.sin(nightProgress * Math.PI) * 54);
     setMoonPosition({ x: calcMoonX, y: calcMoonY });
 
-    // 7 Natural Environmental Solar Phases:
-    const dawnStart = srMinutes - 50;
-    const morningStart = srMinutes + 25;
-    const afternoonStart = 11 * 60 + 30;
-    const goldenHourStart = ssMinutes - 60;
-    const sunsetStart = ssMinutes;
-    const twilightStart = ssMinutes + 35;
-    const nightStart = ssMinutes + 75;
-
-    let computedPhase: TimePhase = 'afternoon';
-    let computedIsDay = true;
-
-    if (currentTotalMinutes >= dawnStart && currentTotalMinutes < morningStart) {
-      computedPhase = 'dawn';
-      computedIsDay = true;
-    } else if (currentTotalMinutes >= morningStart && currentTotalMinutes < afternoonStart) {
-      computedPhase = 'morning';
-      computedIsDay = true;
-    } else if (currentTotalMinutes >= afternoonStart && currentTotalMinutes < goldenHourStart) {
-      computedPhase = 'afternoon';
-      computedIsDay = true;
-    } else if (currentTotalMinutes >= goldenHourStart && currentTotalMinutes < sunsetStart) {
-      computedPhase = 'goldenHour';
-      computedIsDay = true;
-    } else if (currentTotalMinutes >= sunsetStart && currentTotalMinutes < twilightStart) {
-      computedPhase = 'sunset';
-      computedIsDay = false;
-    } else if (currentTotalMinutes >= twilightStart && currentTotalMinutes < nightStart) {
-      computedPhase = 'twilight';
-      computedIsDay = false;
-    } else {
-      computedPhase = 'night';
-      computedIsDay = false;
-    }
+    const computed = computeSolarPhase(currentTotalMinutes, srMinutes, ssMinutes);
 
     if (!timePhaseOverride) {
-      setTimePhase(computedPhase);
-      setIsDay(computedIsDay);
+      setTimePhase(computed.phase);
+      setIsDay(computed.isDay);
     } else {
       setTimePhase(timePhaseOverride);
       setIsDay(timePhaseOverride !== 'sunset' && timePhaseOverride !== 'twilight' && timePhaseOverride !== 'night');
     }
-  }, [sunriseTime, sunsetTime, currentTimezone, timePhaseOverride]);
+  }, [sunriseMinutes, sunsetMinutes, currentTimezone, timePhaseOverride]);
 
   // Real-time clock tick (every second)
   useEffect(() => {
@@ -364,11 +385,11 @@ export function EnvironmentProvider({ children }: { children: React.ReactNode })
           }
 
           if (wData.daily && wData.daily.sunrise && wData.daily.sunset) {
-            const sr = new Date(wData.daily.sunrise[0]);
-            const ss = new Date(wData.daily.sunset[0]);
-            if (!isNaN(sr.getTime()) && !isNaN(ss.getTime())) {
-              setSunriseTime(sr);
-              setSunsetTime(ss);
+            const srMin = parseLocalIsoMinutes(wData.daily.sunrise[0]);
+            const ssMin = parseLocalIsoMinutes(wData.daily.sunset[0]);
+            if (srMin !== null && ssMin !== null) {
+              setSunriseMinutes(srMin);
+              setSunsetMinutes(ssMin);
             }
           }
         }
@@ -429,14 +450,16 @@ export function EnvironmentProvider({ children }: { children: React.ReactNode })
     fetchWeather(latitude, longitude, location, country, currentTimezone);
   };
 
-  // Sync NextThemes
-  const effectiveTheme = themeMode === 'dark' || (themeMode === 'system' && (!isDay || timePhase === 'night' || timePhase === 'sunset' || timePhase === 'twilight')) 
-    ? 'dark' 
-    : 'light';
+  // Sync NextThemes & root <html> class immediately whenever mode or solar phase changes
+  const effectiveTheme: 'light' | 'dark' =
+    themeMode === 'dark' ||
+    (themeMode === 'system' && (!isDay || timePhase === 'night' || timePhase === 'sunset' || timePhase === 'twilight'))
+      ? 'dark'
+      : 'light';
 
   useEffect(() => {
-    setTheme(effectiveTheme);
-  }, [effectiveTheme, setTheme]);
+    applyDomTheme(effectiveTheme);
+  }, [effectiveTheme, applyDomTheme]);
 
   return (
     <EnvironmentContext.Provider

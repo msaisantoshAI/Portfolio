@@ -7,7 +7,7 @@ import { useEnvironment } from '@/context/EnvironmentContext';
 
 export default function HeroLanding() {
   const containerRef = useRef<HTMLDivElement>(null);
-  const { isDay, timePhase, themeMode } = useEnvironment();
+  const { isDay, timePhase, themeMode, effectiveTheme } = useEnvironment();
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
 
   const { scrollYProgress } = useScroll({
@@ -41,8 +41,9 @@ export default function HeroLanding() {
   const isManualDark = themeMode === 'dark';
   const isAuto = themeMode === 'system';
 
-  // In Auto mode, decide day vs night
-  const isAutoNight = isAuto && (!isDay || timePhase === 'night' || timePhase === 'twilight');
+  // Sync hero text & card contrast cleanly with effectiveTheme across Light, Dark, and Auto
+  const isAutoNight = isAuto && (!isDay || timePhase === 'night' || timePhase === 'sunset' || timePhase === 'twilight');
+  const isLightUI = effectiveTheme === 'light';
 
   return (
     <section 
@@ -84,7 +85,7 @@ export default function HeroLanding() {
             />
           </div>
           {/* Subtle directional gradient for crystal clear text readability on smaller screens */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#F8F9FA]/90 via-[#F8F9FA]/60 sm:via-[#F8F9FA]/20 to-transparent pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#F8F9FA]/90 via-[#F8F9FA]/60 sm:via-[#F8F9FA]/25 to-transparent pointer-events-none" />
         </div>
 
         {/* ----------------------------------------------------------------------- */}
@@ -162,11 +163,13 @@ export default function HeroLanding() {
             </div>
           </div>
 
-          {/* Auto mode outdoor contrast vignette */}
+          {/* Auto mode contrast scrim adapts cleanly to live day (light) vs night (dark) */}
           <div 
-            className="absolute inset-0 pointer-events-none"
+            className="absolute inset-0 pointer-events-none transition-all duration-700"
             style={{
-              background: 'linear-gradient(to bottom, rgba(5, 10, 25, 0.4) 0%, rgba(5, 10, 25, 0.08) 50%, rgba(5, 10, 25, 0.5) 100%)'
+              background: isAutoNight
+                ? 'linear-gradient(to right, rgba(10, 14, 28, 0.72) 0%, rgba(10, 14, 28, 0.35) 55%, rgba(10, 14, 28, 0.15) 100%)'
+                : 'linear-gradient(to right, rgba(248, 249, 250, 0.82) 0%, rgba(248, 249, 250, 0.45) 50%, rgba(248, 249, 250, 0.08) 100%)'
             }}
           />
         </div>
@@ -174,9 +177,9 @@ export default function HeroLanding() {
       </motion.div>
 
       {/* ========================================================================= */}
-      {/* 2. HERO CONTENT CONTAINER (Pure Monochrome Black & White)                 */}
+      {/* 2. HERO CONTENT CONTAINER (Adapts to Light / Dark / Auto effectiveTheme)  */}
       {/* ========================================================================= */}
-      <div className="relative z-20 max-w-[1440px] mx-auto w-full pointer-events-auto my-auto py-4">
+      <div className="relative z-20 max-w-[1160px] mx-auto w-full pointer-events-auto my-auto py-4">
         <motion.div 
           style={{ y: contentY, opacity: contentOpacity }}
           className="flex flex-col items-start justify-start max-w-3xl text-left space-y-4"
@@ -186,13 +189,13 @@ export default function HeroLanding() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, delay: 0.1 }}
-            className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border shadow-xs ${
-              isManualLight 
-                ? 'bg-white/90 border-black/10 text-zinc-900' 
-                : 'bg-white/10 dark:bg-white/15 backdrop-blur-2xl border-white/20 text-white'
+            className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border shadow-sm transition-colors duration-300 ${
+              isLightUI
+                ? 'bg-white/90 border-black/10 text-zinc-950 backdrop-blur-md'
+                : 'bg-[#28282B]/75 backdrop-blur-2xl border-white/20 text-white'
             }`}
           >
-            <span className="w-2 h-2 rounded-full bg-zinc-950 dark:bg-white animate-pulse" />
+            <span className={`w-2 h-2 rounded-full animate-pulse ${isLightUI ? 'bg-zinc-950' : 'bg-white'}`} />
             <span className="text-xs font-semibold tracking-wide font-sans">
               Product Designer &bull; Systems Thinker
             </span>
@@ -203,10 +206,8 @@ export default function HeroLanding() {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: 0.15 }}
-            className={`text-3xl sm:text-4xl md:text-5xl lg:text-[54px] font-bold leading-[1.12] tracking-tight ${
-              isManualLight 
-                ? 'text-zinc-950' 
-                : 'text-white'
+            className={`text-3xl sm:text-4xl md:text-5xl lg:text-[52px] font-bold leading-[1.12] tracking-tight transition-colors duration-300 ${
+              isLightUI ? 'text-zinc-950' : 'text-white'
             }`}
           >
             I design products that create value for people and growth for businesses.
@@ -217,10 +218,8 @@ export default function HeroLanding() {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: 0.3 }}
-            className={`text-sm sm:text-base md:text-lg font-normal max-w-2xl leading-relaxed font-sans ${
-              isManualLight 
-                ? 'text-zinc-700' 
-                : 'text-zinc-200'
+            className={`text-sm sm:text-base md:text-lg font-normal max-w-2xl leading-relaxed font-sans transition-colors duration-300 ${
+              isLightUI ? 'text-zinc-800' : 'text-zinc-200'
             }`}
           >
             Product Designer combining design, technology, AI, and business thinking to solve complex problems across B2B and B2C products.
@@ -236,7 +235,11 @@ export default function HeroLanding() {
             <button
               type="button"
               onClick={() => handleScrollTo('work')}
-              className="touch-target inline-flex items-center justify-center px-6 py-3 rounded-full bg-zinc-950 hover:bg-zinc-800 text-white dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200 font-bold text-xs sm:text-sm shadow-xs hover:scale-105 active:scale-95 transition-all cursor-pointer font-sans"
+              className={`touch-target inline-flex items-center justify-center px-6 py-3 rounded-full font-bold text-xs sm:text-sm shadow-sm hover:scale-105 active:scale-95 transition-all cursor-pointer font-sans ${
+                isLightUI
+                  ? 'bg-zinc-950 hover:bg-zinc-800 text-white'
+                  : 'bg-white hover:bg-zinc-200 text-zinc-950'
+              }`}
             >
               View My Work
             </button>
@@ -244,10 +247,10 @@ export default function HeroLanding() {
             <button
               type="button"
               onClick={() => handleScrollTo('ai-exploration')}
-              className={`touch-target inline-flex items-center justify-center px-6 py-3 rounded-full font-bold text-xs sm:text-sm backdrop-blur-md border shadow-xs hover:scale-105 active:scale-95 transition-all cursor-pointer font-sans ${
-                isManualLight 
-                  ? 'bg-white/80 hover:bg-white text-zinc-950 border-black/15' 
-                  : 'bg-white/10 hover:bg-white/20 text-white border-white/20'
+              className={`touch-target inline-flex items-center justify-center px-6 py-3 rounded-full font-bold text-xs sm:text-sm backdrop-blur-md border shadow-sm hover:scale-105 active:scale-95 transition-all cursor-pointer font-sans ${
+                isLightUI
+                  ? 'bg-white/85 hover:bg-white text-zinc-950 border-black/15'
+                  : 'bg-[#28282B]/70 hover:bg-[#333338] text-white border-white/25'
               }`}
             >
               Explore AI Work
@@ -259,14 +262,14 @@ export default function HeroLanding() {
       {/* ========================================================================= */}
       {/* 3. BOTTOM HERO BAR: SCROLL TO EXPLORE                                     */}
       {/* ========================================================================= */}
-      <div className={`relative z-20 max-w-[1440px] mx-auto w-full flex items-center justify-center font-mono text-xs border-t pt-3 pointer-events-auto ${
-        isManualLight ? 'border-black/10 text-zinc-600' : 'border-white/15 text-white/90'
+      <div className={`relative z-20 max-w-[1160px] mx-auto w-full flex items-center justify-center font-mono text-xs border-t pt-3 pointer-events-auto transition-colors duration-300 ${
+        isLightUI ? 'border-black/15 text-zinc-700' : 'border-white/15 text-white/90'
       }`}>
         <button
           type="button"
           onClick={() => handleScrollTo('work')}
           className={`touch-target flex items-center gap-2 transition-colors cursor-pointer group ${
-            isManualLight ? 'text-zinc-800 hover:text-black' : 'text-zinc-200 hover:text-white'
+            isLightUI ? 'text-zinc-900 hover:text-black' : 'text-zinc-200 hover:text-white'
           }`}
           aria-label="Scroll to explore"
         >

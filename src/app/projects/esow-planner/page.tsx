@@ -49,7 +49,7 @@ export default function EsowPlannerCaseStudy() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#28282B] text-zinc-900 dark:text-zinc-100 font-sans transition-colors duration-300">
+    <div className="min-h-screen bg-[#F8F9FA] dark:bg-[#28282B] text-zinc-950 dark:text-zinc-100 font-sans transition-colors duration-300">
       
       {/* Top Fixed Header with Back Link & Project Meta */}
       <header className="fixed top-0 left-0 right-0 z-40 bg-white/80 dark:bg-[#28282B]/85 backdrop-blur-2xl border-b border-black/5 dark:border-white/10 px-4 sm:px-8 py-3.5 flex items-center justify-between">
@@ -278,7 +278,7 @@ export default function EsowPlannerCaseStudy() {
                 </div>
               </div>
 
-              <div className="p-4 rounded-2xl bg-black/5 dark:bg-white/10/30 border border-black/10 dark:border-black/10 dark:border-white/15 text-xs sm:text-sm text-zinc-800 dark:text-zinc-950 dark:text-white leading-relaxed font-medium">
+              <div className="p-4 rounded-2xl bg-black/5 dark:bg-white/10 border border-black/10 dark:border-white/15 text-xs sm:text-sm text-zinc-800 dark:text-zinc-100 leading-relaxed font-medium">
                 💡 <strong>The Key Insight:</strong> A UI refresh alone would not fix it &mdash; the entire end-to-end workflow needed to be reimagined.
               </div>
             </section>
@@ -321,7 +321,7 @@ export default function EsowPlannerCaseStudy() {
                   <h4 className="text-sm font-bold text-zinc-900 dark:text-white">Rapid Iterative Flows</h4>
                   <p className="text-xs text-zinc-600 dark:text-zinc-400">Low to high fidelity prototypes iterated in weekly reviews.</p>
                 </div>
-                <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-white/5 border border-black/5 dark:border-white/10 space-y-1 sm:col-span-1.5">
+                <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-white/5 border border-black/5 dark:border-white/10 space-y-1 sm:col-span-1">
                   <span className="text-xs font-mono font-bold text-zinc-950 dark:text-white">04 / UI Design</span>
                   <h4 className="text-sm font-bold text-zinc-900 dark:text-white">Design System Scale</h4>
                   <p className="text-xs text-zinc-600 dark:text-zinc-400">Aligned with enterprise design system tokens and WCAG 2.2 AA.</p>
@@ -423,11 +423,11 @@ export default function EsowPlannerCaseStudy() {
                   <div className="flex items-center justify-between border-b border-black/5 dark:border-white/10 pb-2">
                     <div>
                       <h3 className="text-base font-bold text-zinc-900 dark:text-white">Sarah Chen</h3>
-                      <p className="text-xs text-zinc-500">Project Manager &bull; London, UK</p>
+                      <p className="text-xs text-zinc-600 dark:text-zinc-400">Project Manager &bull; London, UK</p>
                     </div>
                     <span className="text-[11px] font-mono text-zinc-950 dark:text-white font-bold">Creator</span>
                   </div>
-                  <div className="text-xs space-y-2">
+                  <div className="text-xs space-y-2 text-zinc-700 dark:text-zinc-300">
                     <p><strong>Frustrations:</strong> Admin overhead, zero approval visibility, inability to compare vendors, fear of contract revisions.</p>
                     <p><strong>Goals:</strong> Create accurate SOWs quickly, select vendors with confidence, track approvals in real time.</p>
                   </div>
@@ -437,11 +437,11 @@ export default function EsowPlannerCaseStudy() {
                   <div className="flex items-center justify-between border-b border-black/5 dark:border-white/10 pb-2">
                     <div>
                       <h3 className="text-base font-bold text-zinc-900 dark:text-white">Marcus</h3>
-                      <p className="text-xs text-zinc-500">Product Specialist (Approver) &bull; Manchester, UK</p>
+                      <p className="text-xs text-zinc-600 dark:text-zinc-400">Product Specialist (Approver) &bull; Manchester, UK</p>
                     </div>
-                    <span className="text-[11px] font-mono text-cyan-600 dark:text-cyan-400 font-bold">Reviewer</span>
+                    <span className="text-[11px] font-mono text-zinc-700 dark:text-zinc-300 font-bold">Reviewer</span>
                   </div>
-                  <div className="text-xs space-y-2">
+                  <div className="text-xs space-y-2 text-zinc-700 dark:text-zinc-300">
                     <p><strong>Frustrations:</strong> Missing context in reviews, cannot review on mobile while travelling, communication bottlenecks.</p>
                     <p><strong>Goals:</strong> Review and approve efficiently, ensure policy compliance, maintain a clean audit trail.</p>
                   </div>
@@ -452,20 +452,20 @@ export default function EsowPlannerCaseStudy() {
               <div className="space-y-3 pt-2">
                 <h3 className="text-base font-bold text-zinc-900 dark:text-white">Problem Statements &rarr; How Might We (HMW)</h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
-                  <div className="p-4 rounded-xl bg-black/5/50 dark:bg-white/10/20 border border-black/10 dark:border-black/10 dark:border-white/15 space-y-1">
-                    <span className="font-mono font-bold text-zinc-950 dark:text-white dark:text-white text-xs">4&ndash;6 Hours Per SOW</span>
+                  <div className="p-4 rounded-xl bg-zinc-50 dark:bg-white/5 border border-black/10 dark:border-white/15 space-y-1">
+                    <span className="font-mono font-bold text-zinc-950 dark:text-white text-xs">4&ndash;6 Hours Per SOW</span>
                     <p className="text-zinc-700 dark:text-zinc-300"><strong>HMW</strong> streamline creation to cut time and cognitive load through guided inputs?</p>
                   </div>
-                  <div className="p-4 rounded-xl bg-black/5/50 dark:bg-white/10/20 border border-black/10 dark:border-black/10 dark:border-white/15 space-y-1">
-                    <span className="font-mono font-bold text-zinc-950 dark:text-white dark:text-white text-xs">No Approval Visibility</span>
+                  <div className="p-4 rounded-xl bg-zinc-50 dark:bg-white/5 border border-black/10 dark:border-white/15 space-y-1">
+                    <span className="font-mono font-bold text-zinc-950 dark:text-white text-xs">No Approval Visibility</span>
                     <p className="text-zinc-700 dark:text-zinc-300"><strong>HMW</strong> surface real-time approval visibility and status telemetry automatically?</p>
                   </div>
-                  <div className="p-4 rounded-xl bg-black/5/50 dark:bg-white/10/20 border border-black/10 dark:border-black/10 dark:border-white/15 space-y-1">
-                    <span className="font-mono font-bold text-zinc-950 dark:text-white dark:text-white text-xs">Manual Vendor Spreadsheets</span>
+                  <div className="p-4 rounded-xl bg-zinc-50 dark:bg-white/5 border border-black/10 dark:border-white/15 space-y-1">
+                    <span className="font-mono font-bold text-zinc-950 dark:text-white text-xs">Manual Vendor Spreadsheets</span>
                     <p className="text-zinc-700 dark:text-zinc-300"><strong>HMW</strong> enable side-by-side, data-driven vendor comparison directly inside the tool?</p>
                   </div>
-                  <div className="p-4 rounded-xl bg-black/5/50 dark:bg-white/10/20 border border-black/10 dark:border-black/10 dark:border-white/15 space-y-1">
-                    <span className="font-mono font-bold text-zinc-950 dark:text-white dark:text-white text-xs">35% Revision Bounce Rate</span>
+                  <div className="p-4 rounded-xl bg-zinc-50 dark:bg-white/5 border border-black/10 dark:border-white/15 space-y-1">
+                    <span className="font-mono font-bold text-zinc-950 dark:text-white text-xs">35% Revision Bounce Rate</span>
                     <p className="text-zinc-700 dark:text-zinc-300"><strong>HMW</strong> prevent submission errors with real-time validation and contextual guidance?</p>
                   </div>
                 </div>
@@ -489,7 +489,7 @@ export default function EsowPlannerCaseStudy() {
 
               {/* Now / Next / Later Bento Grid */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-                <div className="p-5 rounded-2xl bg-black/5/60 dark:bg-white/10/30 border border-black/10 dark:border-white/15 space-y-2">
+                <div className="p-5 rounded-2xl bg-zinc-100 dark:bg-white/10 border border-black/10 dark:border-white/15 space-y-2">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-mono font-bold text-zinc-950 dark:text-white uppercase">NOW &bull; v1</span>
                     <span className="w-2.5 h-2.5 rounded-full bg-zinc-950 dark:bg-white animate-pulse" />
@@ -600,7 +600,7 @@ export default function EsowPlannerCaseStudy() {
               <div className="space-y-6 pt-4">
                 <div className="flex items-center justify-between">
                   <h3 className="text-base sm:text-lg font-bold text-zinc-900 dark:text-white">High-Fidelity Interface Showcase</h3>
-                  <span className="text-xs text-zinc-500 font-mono">Figma Design System</span>
+                  <span className="text-xs text-zinc-600 dark:text-zinc-400 font-mono">Figma Design System</span>
                 </div>
 
                 {/* Screen 1: Dashboard Overview */}
@@ -700,19 +700,19 @@ export default function EsowPlannerCaseStudy() {
               {/* 3 Usability Feedbacks Bento Grid */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-1">
                 <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-white/5 border border-black/5 dark:border-white/10 space-y-2">
-                  <span className="text-xs font-mono font-bold text-red-500">Observation 01</span>
+                  <span className="text-xs font-mono font-bold text-red-600 dark:text-red-400">Observation 01</span>
                   <p className="text-xs font-bold text-zinc-900 dark:text-white">&ldquo;I closed the tab thinking I&apos;d lose everything.&rdquo;</p>
                   <p className="text-xs text-zinc-600 dark:text-zinc-400"><strong>Design Response:</strong> Added a persistent &ldquo;Saved&rdquo; indicator with live timestamp in the header bar.</p>
                 </div>
 
                 <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-white/5 border border-black/5 dark:border-white/10 space-y-2">
-                  <span className="text-xs font-mono font-bold text-red-500">Observation 02</span>
+                  <span className="text-xs font-mono font-bold text-red-600 dark:text-red-400">Observation 02</span>
                   <p className="text-xs font-bold text-zinc-900 dark:text-white">Missed the vendor selection button entirely</p>
                   <p className="text-xs text-zinc-600 dark:text-zinc-400"><strong>Design Response:</strong> Converted low-contrast text links in the comparison matrix to filled primary buttons.</p>
                 </div>
 
                 <div className="p-4 rounded-2xl bg-zinc-50 dark:bg-white/5 border border-black/5 dark:border-white/10 space-y-2">
-                  <span className="text-xs font-mono font-bold text-red-500">Observation 03</span>
+                  <span className="text-xs font-mono font-bold text-red-600 dark:text-red-400">Observation 03</span>
                   <p className="text-xs font-bold text-zinc-900 dark:text-white">Tried to edit an SOW post-submission</p>
                   <p className="text-xs text-zinc-600 dark:text-zinc-400"><strong>Design Response:</strong> Engineered an explicit locked / pending-review status state with clear edit-request triggers.</p>
                 </div>
@@ -732,25 +732,25 @@ export default function EsowPlannerCaseStudy() {
 
               {/* 4 Large Impact Counter Bento Cells */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                <div className="p-5 rounded-2xl bg-black/5/70 dark:bg-white/10/30 border border-black/10 dark:border-white/15 text-center space-y-1">
+                <div className="p-5 rounded-2xl bg-zinc-100 dark:bg-white/10 border border-black/10 dark:border-white/15 text-center space-y-1">
                   <span className="text-3xl sm:text-4xl font-black text-zinc-950 dark:text-white font-mono">40%</span>
                   <p className="text-xs font-bold text-zinc-900 dark:text-white">Cycle Reduction</p>
-                  <p className="text-[11px] text-zinc-500">From initiation to final signoff</p>
+                  <p className="text-[11px] text-zinc-600 dark:text-zinc-400">From initiation to final signoff</p>
                 </div>
-                <div className="p-5 rounded-2xl bg-black/5/70 dark:bg-white/10/30 border border-black/10 dark:border-white/15 text-center space-y-1">
+                <div className="p-5 rounded-2xl bg-zinc-100 dark:bg-white/10 border border-black/10 dark:border-white/15 text-center space-y-1">
                   <span className="text-3xl sm:text-4xl font-black text-zinc-950 dark:text-white font-mono">68%</span>
                   <p className="text-xs font-bold text-zinc-900 dark:text-white">Time-to-Create</p>
-                  <p className="text-[11px] text-zinc-500">Average time down to 1.1 hours</p>
+                  <p className="text-[11px] text-zinc-600 dark:text-zinc-400">Average time down to 1.1 hours</p>
                 </div>
-                <div className="p-5 rounded-2xl bg-black/5/70 dark:bg-white/10/30 border border-black/10 dark:border-white/15 text-center space-y-1">
+                <div className="p-5 rounded-2xl bg-zinc-100 dark:bg-white/10 border border-black/10 dark:border-white/15 text-center space-y-1">
                   <span className="text-3xl sm:text-4xl font-black text-zinc-950 dark:text-white font-mono">91%</span>
                   <p className="text-xs font-bold text-zinc-900 dark:text-white">User Satisfaction</p>
-                  <p className="text-[11px] text-zinc-500">Post-launch rating 4 or 5 / 5</p>
+                  <p className="text-[11px] text-zinc-600 dark:text-zinc-400">Post-launch rating 4 or 5 / 5</p>
                 </div>
-                <div className="p-5 rounded-2xl bg-black/5/70 dark:bg-white/10/30 border border-black/10 dark:border-white/15 text-center space-y-1">
+                <div className="p-5 rounded-2xl bg-zinc-100 dark:bg-white/10 border border-black/10 dark:border-white/15 text-center space-y-1">
                   <span className="text-3xl sm:text-4xl font-black text-zinc-950 dark:text-white font-mono">4.5 / 5</span>
                   <p className="text-xs font-bold text-zinc-900 dark:text-white">Average Score</p>
-                  <p className="text-[11px] text-zinc-500">In-app survey (n=71)</p>
+                  <p className="text-[11px] text-zinc-600 dark:text-zinc-400">In-app survey (n=71)</p>
                 </div>
               </div>
 
@@ -812,10 +812,10 @@ export default function EsowPlannerCaseStudy() {
                 </div>
                 <div className="flex items-center gap-3 shrink-0">
                   <a
-                    href="mailto:saisantoshmadhari@gmail.com"
-                    className="touch-target px-5 py-2 rounded-full bg-zinc-950 hover:bg-zinc-800 text-white dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200 font-bold text-xs shadow-md transition-all"
+                    href="mailto:msaisantosh99@gmail.com"
+                    className="touch-target px-5 py-2 rounded-full bg-white hover:bg-zinc-200 text-zinc-950 font-bold text-xs shadow-sm transition-all"
                   >
-                    Email Me &rarr;
+                    Email Me
                   </a>
                   <Link
                     href="/#work"

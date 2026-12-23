@@ -75,8 +75,8 @@ export default function BenWritings() {
   const [selectedArtwork, setSelectedArtwork] = useState<Artwork | null>(null);
 
   return (
-    <section id="drawings" className="px-4 py-10 sm:py-14 sm:px-8 md:px-12 max-w-[1440px] mx-auto w-full font-sans">
-      <div className="rounded-[32px] bg-white dark:bg-[#28282B] border border-black/10 dark:border-white/12 p-6 sm:p-10 md:p-14 shadow-sm dark:shadow-md backdrop-blur-2xl space-y-8 transition-colors duration-300">
+    <section id="drawings" className="px-4 sm:px-6 md:px-8 py-4 sm:py-6 max-w-[1160px] mx-auto w-full font-sans">
+      <div className="section-surface-shadow rounded-[24px] bg-white/95 dark:bg-[#28282B]/95 border border-black/10 dark:border-white/15 p-5 sm:p-7 md:p-8 backdrop-blur-xl space-y-6 transition-colors duration-300">
         
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-black/5 dark:border-white/10 pb-5">
@@ -150,20 +150,20 @@ export default function BenWritings() {
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.94 }}
               transition={{ duration: 0.2, ease: 'easeOut' }}
-              className="relative w-full max-w-3xl rounded-3xl bg-[#28282B] border border-white/15 shadow-xl overflow-hidden text-white"
+              className="relative w-full max-w-3xl rounded-3xl bg-white dark:bg-[#28282B] border border-black/10 dark:border-white/15 shadow-xl overflow-hidden text-zinc-950 dark:text-white transition-colors duration-300"
             >
               {/* Close Button */}
               <button
                 type="button"
                 onClick={() => setSelectedArtwork(null)}
-                className="absolute top-4 right-4 z-20 w-8 h-8 rounded-full bg-black/70 hover:bg-white/20 border border-white/20 flex items-center justify-center text-white text-sm transition-all cursor-pointer"
+                className="absolute top-4 right-4 z-20 w-8 h-8 rounded-full bg-white/90 dark:bg-black/70 hover:bg-white dark:hover:bg-white/20 border border-black/10 dark:border-white/20 flex items-center justify-center text-zinc-950 dark:text-white text-sm transition-all cursor-pointer"
                 aria-label="Close image popup"
               >
                 ✕
               </button>
 
               {/* Large Image View */}
-              <div className="relative w-full h-[340px] sm:h-[450px] bg-black">
+              <div className="relative w-full h-[320px] sm:h-[420px] bg-zinc-950">
                 <Image
                   src={selectedArtwork.image}
                   alt={selectedArtwork.title}
@@ -173,15 +173,15 @@ export default function BenWritings() {
               </div>
 
               {/* Description Footer */}
-              <div className="p-5 sm:p-6 bg-[#333338] border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="p-5 sm:p-6 bg-zinc-50 dark:bg-[#333338] border-t border-black/5 dark:border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="space-y-1">
-                  <span className="text-xs font-mono uppercase tracking-wider text-zinc-400 font-bold">
+                  <span className="text-xs font-mono uppercase tracking-wider text-zinc-600 dark:text-zinc-400 font-bold">
                     {selectedArtwork.category}
                   </span>
-                  <h4 className="text-lg font-bold text-white">
+                  <h4 className="text-lg font-bold text-zinc-950 dark:text-white">
                     {selectedArtwork.title}
                   </h4>
-                  <p className="text-xs text-zinc-300 max-w-xl leading-relaxed">
+                  <p className="text-xs text-zinc-700 dark:text-zinc-300 max-w-xl leading-relaxed">
                     {selectedArtwork.description}
                   </p>
                 </div>
@@ -189,7 +189,7 @@ export default function BenWritings() {
                 <button
                   type="button"
                   onClick={() => setSelectedArtwork(null)}
-                  className="touch-target px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-xs font-semibold text-white border border-white/20 transition-all shrink-0 cursor-pointer self-start sm:self-auto"
+                  className="touch-target px-4 py-2 rounded-full bg-zinc-950 text-white dark:bg-white/10 dark:hover:bg-white/20 text-xs font-semibold border border-black/10 dark:border-white/20 transition-all shrink-0 cursor-pointer self-start sm:self-auto"
                 >
                   Close
                 </button>

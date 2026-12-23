@@ -17,7 +17,6 @@ export default function QueryModal({ isOpen, onClose }: QueryModalProps) {
     setStatus('submitting');
 
     try {
-      // Live Google Apps Script web app URL
       await fetch('https://script.google.com/macros/s/AKfycbxcLJJsuVrQvG9EgXS1GS2llln_8lWvywxnCzC4N_kb1Qz5iX2M1Fw1H6VOF3i_E3hx/exec', {
         method: 'POST',
         mode: 'no-cors',
@@ -45,77 +44,92 @@ export default function QueryModal({ isOpen, onClose }: QueryModalProps) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="absolute inset-0 bg-black/80 backdrop-blur-xl"
+            className="absolute inset-0 bg-black/60 backdrop-blur-sm"
             onClick={onClose}
           />
           
           <motion.div
-            initial={{ scale: 0.9, opacity: 0, y: 20 }}
+            initial={{ scale: 0.94, opacity: 0, y: 16 }}
             animate={{ scale: 1, opacity: 1, y: 0 }}
-            exit={{ scale: 0.9, opacity: 0, y: 20 }}
-            className="relative w-full max-w-lg bg-[#121214] border border-white/15 rounded-[2rem] overflow-hidden shadow-2xl z-10"
+            exit={{ scale: 0.94, opacity: 0, y: 16 }}
+            className="relative w-full max-w-md bg-white dark:bg-[#28282B] border border-black/10 dark:border-white/15 rounded-3xl overflow-hidden shadow-xl z-10 text-zinc-950 dark:text-white transition-colors duration-300"
           >
-            <div className="p-8 md:p-12">
-              <div className="flex justify-between items-center mb-8">
-                <h2 className="text-2xl font-bold text-white tracking-tight">Start Conversation</h2>
-                <button onClick={onClose} className="text-white/40 hover:text-white transition-colors text-xl cursor-pointer">✕</button>
+            <div className="p-6 sm:p-8">
+              <div className="flex justify-between items-center mb-6">
+                <h2 className="text-xl font-bold text-zinc-950 dark:text-white tracking-tight">Start Conversation</h2>
+                <button
+                  type="button"
+                  onClick={onClose}
+                  aria-label="Close modal"
+                  className="w-8 h-8 rounded-full bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 text-zinc-700 dark:text-zinc-200 flex items-center justify-center transition-colors text-sm cursor-pointer"
+                >
+                  ✕
+                </button>
               </div>
 
               {status === 'success' ? (
-                <div className="text-center py-12">
-                   <div className="w-16 h-16 bg-white/10 rounded-full flex items-center justify-center mx-auto mb-6">
-                      <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" /></svg>
-                   </div>
-                   <h3 className="text-xl font-bold text-white mb-2">Message Received</h3>
-                   <p className="text-white/50">I&apos;ll get back to you shortly.</p>
+                <div className="text-center py-8">
+                  <div className="w-14 h-14 bg-black/5 dark:bg-white/10 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg className="w-7 h-7 text-zinc-950 dark:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                    </svg>
+                  </div>
+                  <h3 className="text-lg font-bold text-zinc-950 dark:text-white mb-1">Message Received</h3>
+                  <p className="text-sm text-zinc-600 dark:text-zinc-300">I&apos;ll get back to you shortly.</p>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  <div className="space-y-2">
-                    <label className="text-[10px] uppercase tracking-widest text-white/40 font-mono">Full Name</label>
+                <form onSubmit={handleSubmit} className="space-y-4">
+                  <div className="space-y-1.5">
+                    <label className="text-[11px] uppercase tracking-wider text-zinc-600 dark:text-zinc-400 font-mono font-semibold block">
+                      Full Name
+                    </label>
                     <input 
                       required
                       type="text" 
                       value={formData.name}
-                      onChange={(e) => setFormData({...formData, name: e.target.value})}
-                      className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-hidden focus:border-white/50 transition-colors"
+                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                      className="w-full bg-zinc-50 dark:bg-[#333338] border border-black/10 dark:border-white/15 rounded-xl px-4 py-2.5 text-sm text-zinc-950 dark:text-white placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-zinc-950 dark:focus:ring-white transition-colors"
                       placeholder="Enter your name"
                     />
                   </div>
 
-                  <div className="space-y-2">
-                    <label className="text-[10px] uppercase tracking-widest text-white/40 font-mono">Email Address</label>
+                  <div className="space-y-1.5">
+                    <label className="text-[11px] uppercase tracking-wider text-zinc-600 dark:text-zinc-400 font-mono font-semibold block">
+                      Email Address
+                    </label>
                     <input 
                       required
                       type="email" 
                       value={formData.email}
-                      onChange={(e) => setFormData({...formData, email: e.target.value})}
-                      className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-hidden focus:border-white/50 transition-colors"
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      className="w-full bg-zinc-50 dark:bg-[#333338] border border-black/10 dark:border-white/15 rounded-xl px-4 py-2.5 text-sm text-zinc-950 dark:text-white placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-zinc-950 dark:focus:ring-white transition-colors"
                       placeholder="your@email.com"
                     />
                   </div>
 
-                  <div className="space-y-2">
-                    <label className="text-[10px] uppercase tracking-widest text-white/40 font-mono">Query / Message</label>
+                  <div className="space-y-1.5">
+                    <label className="text-[11px] uppercase tracking-wider text-zinc-600 dark:text-zinc-400 font-mono font-semibold block">
+                      Query / Message
+                    </label>
                     <textarea 
                       required
-                      rows={4}
+                      rows={3}
                       value={formData.query}
-                      onChange={(e) => setFormData({...formData, query: e.target.value})}
-                      className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-hidden focus:border-white/50 transition-colors resize-none"
+                      onChange={(e) => setFormData({ ...formData, query: e.target.value })}
+                      className="w-full bg-zinc-50 dark:bg-[#333338] border border-black/10 dark:border-white/15 rounded-xl px-4 py-2.5 text-sm text-zinc-950 dark:text-white placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-zinc-950 dark:focus:ring-white transition-colors resize-none"
                       placeholder="How can I help you?"
                     />
                   </div>
 
                   <button 
                     disabled={status === 'submitting'}
-                    className="w-full bg-white text-zinc-950 font-bold py-4 rounded-xl hover:bg-zinc-200 transition-all duration-300 disabled:opacity-50 cursor-pointer"
+                    className="w-full bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 font-bold text-sm py-3 rounded-full hover:opacity-90 transition-all duration-200 disabled:opacity-50 cursor-pointer"
                   >
-                    {status === 'submitting' ? 'Transmitting...' : 'Send Message'}
+                    {status === 'submitting' ? 'Sending...' : 'Send Message'}
                   </button>
                   
                   {status === 'error' && (
-                    <p className="text-zinc-400 text-xs text-center">Connection error. Please try again.</p>
+                    <p className="text-red-600 dark:text-red-400 text-xs text-center">Connection error. Please try again.</p>
                   )}
                 </form>
               )}

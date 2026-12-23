@@ -39,7 +39,7 @@ export default function WeatherFeatureGuideModal() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 8 }}
             transition={{ duration: 0.2, ease: 'easeOut' }}
-            className="relative w-full max-w-sm rounded-2xl bg-white/95 dark:bg-[#28282B]/98 border border-black/10 dark:border-white/15 p-5 shadow-lg backdrop-blur-2xl text-zinc-950 dark:text-white font-sans z-10 space-y-3"
+            className="relative w-full max-w-sm rounded-2xl bg-white dark:bg-[#28282B] border border-black/10 dark:border-white/15 p-5 shadow-lg text-zinc-950 dark:text-white font-sans z-10 space-y-3"
           >
             {/* Header & Close Icon */}
             <div className="flex items-center justify-between">

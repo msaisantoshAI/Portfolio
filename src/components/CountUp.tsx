@@ -21,8 +21,8 @@ export default function CountUp({
   className = '',
 }: CountUpProps) {
   const ref = useRef<HTMLSpanElement>(null);
-  const isInView = useInView(ref, { once: true, margin: '-50px' });
-  const motionValue = useMotionValue(0);
+  const isInView = useInView(ref, { once: true, margin: '0px' });
+  const motionValue = useMotionValue(value);
   const springValue = useSpring(motionValue, {
     damping: 30,
     stiffness: 75,
@@ -45,7 +45,7 @@ export default function CountUp({
 
   return (
     <span ref={ref} className={`tabular-nums font-mono ${className}`}>
-      {prefix}0{suffix}
+      {prefix}{value.toFixed(decimals)}{suffix}
     </span>
   );
 }

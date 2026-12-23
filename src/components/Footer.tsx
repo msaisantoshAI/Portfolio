@@ -8,8 +8,8 @@ export default function Footer() {
   };
 
   return (
-    <footer className="relative z-20 py-8 px-5 md:px-8 lg:px-[120px] font-sans select-none bg-transparent transition-colors duration-300">
-      <div className="section-surface-shadow mx-auto w-full max-w-[1200px] rounded-[20px] bg-white/60 dark:bg-[#28282B]/60 border border-black/5 dark:border-white/10 p-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-zinc-500 dark:text-zinc-400 backdrop-blur-sm">
+    <footer className="relative z-20 pt-6 pb-20 sm:pb-6 px-4 sm:px-6 md:px-8 font-sans select-none bg-transparent transition-colors duration-300">
+      <div className="section-surface-shadow mx-auto w-full max-w-[1160px] rounded-[20px] bg-white/95 dark:bg-[#28282B]/95 border border-black/10 dark:border-white/15 px-5 py-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-zinc-600 dark:text-zinc-300 backdrop-blur-xl sm:pr-44">
         
         {/* Left: Brand / Copyright */}
         <div className="flex items-center gap-2">
@@ -19,7 +19,7 @@ export default function Footer() {
         </div>
 
         {/* Center: Minimal Direct Platform Links */}
-        <div className="flex items-center gap-4 font-semibold text-zinc-700 dark:text-zinc-300 text-xs">
+        <div className="flex items-center gap-4 font-semibold text-zinc-800 dark:text-zinc-200 text-xs">
           <a
             href="https://www.linkedin.com/in/sai-santosh-madhari/"
             target="_blank"
@@ -57,7 +57,7 @@ export default function Footer() {
           <button
             type="button"
             onClick={scrollToTop}
-            className="touch-target inline-flex items-center justify-center px-3.5 py-1.5 rounded-full bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/20 text-zinc-800 dark:text-zinc-200 transition-all hover:scale-105 cursor-pointer text-xs font-medium"
+            className="touch-target inline-flex items-center justify-center px-3.5 py-1.5 rounded-full bg-zinc-100 dark:bg-white/10 hover:bg-zinc-200 dark:hover:bg-white/20 text-zinc-900 dark:text-white transition-all hover:scale-105 cursor-pointer text-xs font-semibold border border-black/10 dark:border-white/10"
             aria-label="Back to top"
           >
             Top
